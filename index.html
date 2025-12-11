@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ShopQuest - FakeStoreAPI Mini E-Commerce App</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <header>
+        <div class="logo">ShopQuest</div>
+        <div class="search">
+            <input id="searchInput" placeholder="Search products...">
+            <div id="searchHistory" class="small muted" style="align-self:center;"></div>
+        </div>
+        <div class="controls">
+            <button id="devToggle" class="btn secondary">Dev Panel</button>
+            <button id="loginBtn" class="btn secondary">Sign In</button>
+            <button id="cartBtn" class="btn">Cart <span id="cartCount" class="badge">0</span></button>
+        </div>
+    </header>
+
+    <main>
+        <div class="topbar">
+            <select id="categorySelect">
+                <option value="">All categories</option>
+            </select>
+            <select id="sortSelect">
+                <option value="default">Sort: Relevance</option>
+                <option value="price_asc">Price ↑</option>
+                <option value="price_desc">Price ↓</option>
+                <option value="rating_desc">Rating</option>
+            </select>
+            <div style="margin-left:auto;display:flex;gap:8px;align-items:center">
+                <div class="muted small">Status:</div>
+                <div id="statusLabel" class="pill">Online</div>
+            </div>
+        </div>
+
+        <div id="loading" class="muted small">Loading products...</div>
+        <div id="error" class="muted small" style="display:none;color:#b91c1c"></div>
+
+        <div id="productGrid" class="grid" aria-live="polite"></div>
+        <div class="pager" id="pager"></div>
+    </main>
+
+    <!--Cart drawer-->
+    <div id="cartDrawer" class="drawer" style="display:none">
+        <h3>Cart</h3>
+        <div id="cartItems" style="margin-top:12px"></div>
+        <div style="margin-top:12px;display:flex;gap:8px;justify-content:space-between;align-items:center">
+            <div class="muted">Total:</div>
+        </div>
+        <div id="cartTotal" style="font-weight:700;color:var(--accent)">₹0</div>
+        <div style="margin-top:12px;display:flex;gap:8px">
+            <button id="checkoutBtn" class="btn">Checkout</button>
+            <button id="closeCart" class="btn secondary">Close</button>
+        </div>
+    </div>
+
+    <!--Product Modal-->
+    <div id="modalBack" class="modal-backdrop" style="display:none">
+        <div class="modal" role="dialog" aria-modal="true">
+            <div id="modalContent"></div>
+            <div style="margin-top:12px;text-align:right">
+                <button id="closeModal" class="btn secondary">Close</button>
+            </div>
+        </div>
+    </div>
+
+    <!--Login Modal-->
+    <div id="loginBack" class="modal-backdrop" style="display:none">
+        <div class="modal">
+            <h3>Sign In</h3>
+            <div id="loginError" class="muted small" style="color:#b91c1c"></div>
+            <div style="display:flex;gap:8px;margin-top:8px">
+                <input id="username" placeholder="username (try: 'mor_2314')" />
+                <input id="password" placeholder="password (try: '83r5^_')" type="password" />
+            </div>
+            <div style="margin-top:12px;display:flex;gap:8px">
+                <button id="doLogin" class="btn">Sign in</button>
+                <button id="loginClose" class="btn secondary">Cancel</button>
+            </div>
+        </div>
+    </div>
+
+    <!--Dev Panel-->
+    <div id="devPanel" class="dev-panel" style="display:none">
+        <h4>Developer panel</h4>
+        <div class="small muted">Last 5 API requests</div>
+        <ul id="devList" class="small"></ul>
+        <hr />
+        <div class="small muted">Search history</div>
+        <ol id="historyList" class="small"></ol>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+
+</html>
